@@ -1,0 +1,18 @@
+[
+  "BinFill",
+  "ButtonUnmask",
+  "ButtonUnmaskSwap",
+  "InsertPeg",
+  "MoveCube",
+  "PatternLock",
+  "PickHighlight",
+  "PickXtimes",
+  "RouteStick",
+  "StopCube",
+  "SwingXtimes",
+  "VideoPlaceButton",
+  "VideoPlaceOrder",
+  "VideoRepick",
+  "VideoUnmask",
+  "VideoUnmaskSwap"
+]

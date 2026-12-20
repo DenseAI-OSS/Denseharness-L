@@ -1,0 +1,6 @@
+timeout = 720
+[agent]
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+skills = ["perception", "memory", "motion"]
+mcp_tools = ["observe", "execute_actions", "measure", "notes", "run_python"]

@@ -1,0 +1,18 @@
+--- a/campaign/simulator.py
++++ b/campaign/simulator.py
+@@ -118,7 +118,14 @@
+                 break
+             if init:
+                 require(q=={'op':'reset'})
+-                env=factory(task,dataset='test',action_space='ee_pose').make_env_for_episode(index)
++                env=factory(task,dataset='test',action_space='ee_pose').make_env_for_episode(
++                    index,
++                    include_front_depth=True,
++                    include_wrist_depth=True,
++                    include_front_camera_extrinsic=True,
++                    include_wrist_camera_extrinsic=True,
++                    include_front_camera_intrinsic=True,
++                    include_wrist_camera_intrinsic=True)
+                 obs,info=env.reset()
+                 t=time.monotonic()
+                 deadline=t+720

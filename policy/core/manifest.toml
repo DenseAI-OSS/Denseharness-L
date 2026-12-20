@@ -1,0 +1,2 @@
+requires = ["components/mcp-runtime"]
+python = ["pillow==11.3.0", "scipy==1.15.3"]

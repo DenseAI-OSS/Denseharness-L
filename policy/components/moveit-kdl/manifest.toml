@@ -1,0 +1,4 @@
+requires = ["components/ros2-humble"]
+
+[apt]
+packages = ["ros-humble-moveit-core", "ros-humble-moveit-ros-planning", "ros-humble-moveit-kinematics", "nlohmann-json3-dev"]

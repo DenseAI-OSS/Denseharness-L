@@ -1,0 +1,12 @@
+isolated_python = true
+python = [
+  "mcp==1.26.0",
+  "pydantic==2.11.10",
+  "typing-inspection==0.4.2",
+  "sse-starlette==2.3.6",
+  "starlette==0.45.3",
+  "uvicorn==0.55.0",
+  "numpy==1.26.0",
+  "pillow==11.3.0",
+  "scipy==1.15.3",
+]

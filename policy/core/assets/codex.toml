@@ -1,0 +1,32 @@
+model = "gpt-6.2-astra"
+model_reasoning_effort = "high"
+model_reasoning_summary = "detailed"
+model_provider = "openai"
+cli_auth_credentials_store = "file"
+default_permissions = "denseharness"
+approval_policy = "never"
+web_search = "disabled"
+
+[features]
+apps = false
+plugins = false
+view_image = false
+
+[agents]
+enabled = false
+
+[shell_environment_policy]
+inherit = "core"
+exclude = ["DENSEHARNESS_MCP_TOKEN", "CODEX_HOME"]
+
+[permissions.denseharness.filesystem]
+":minimal" = "read"
+
+[permissions.denseharness.filesystem.":workspace_roots"]
+".agents/skills" = "read"
+
+[mcp_servers.robot]
+bearer_token_env_var = "DENSEHARNESS_MCP_TOKEN"
+required = true
+default_tools_approval_mode = "approve"
+tool_timeout_sec = 120

@@ -1,0 +1,20 @@
+[apt]
+packages = ["ros-humble-ros-base", "ros-humble-xacro"]
+
+[[apt.sources]]
+repo = "http://packages.ros.org/ros2/ubuntu"
+suite = "jammy"
+parts = "main"
+key = "ros.gpg"
+
+[[apt.sources]]
+repo = "https://archive.ubuntu.com/ubuntu"
+suite = "jammy"
+parts = "main universe restricted multiverse"
+key = "ubuntu.gpg"
+
+[[apt.sources]]
+repo = "https://archive.ubuntu.com/ubuntu"
+suite = "jammy-updates"
+parts = "main universe restricted multiverse"
+key = "ubuntu.gpg"

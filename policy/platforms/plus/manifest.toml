@@ -1,0 +1,3 @@
+operator_entrypoint = "platforms.plus.entry:run_episode"
+requires = ["core"]
+python = ["numpy==1.26.0"]
