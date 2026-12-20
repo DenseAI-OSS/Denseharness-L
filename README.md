@@ -4,7 +4,7 @@
 
 `Target Benchmark: RoboMME-Plus` · `Track: Agentic` · `Setting: Hybrid (R10)`
 
-[Method](docs/method.md) · [Run Guide](RUN.md) · [Policy Implementation](policy/platforms/plus)
+[Method](docs/method.md) · [Run Guide](docs/RUN.md) · [Policy Implementation](policy/platforms/plus)
 
 ---
 
@@ -13,6 +13,49 @@
 **Denseharness-L** is an open-source robotic control harness designed for **RoboMME-Plus**, targeting the **Agentic** track under the **Hybrid (R10)** adaptation setting (released demonstrations plus at most 10 online simulator rollouts per task during development).
 
 Rather than building heavy task pipelines or training task-specific policies, Denseharness-L keeps the harness thin and general. A single foundation model observes a tabletop scene, revisits past events, computes in calibrated 3D space, and writes short closed-loop control programs on the fly—sharing the exact same prompt, skills, and tools across all 16 tasks.
+
+---
+
+## Results
+
+**747/800 successful episodes (93.38%)** in our local RoboMME-Plus Hybrid R10 evaluation. One shared policy solved all 50 cases on 9 of the 16 tasks. These results have not been verified by the RoboMME team.
+
+| Suite | Successes | Success rate |
+| --- | ---: | ---: |
+| Counting | 196/200 | 98.00% |
+| Permanence | 196/200 | 98.00% |
+| Reference | 193/200 | 96.50% |
+| Imitation | 162/200 | 81.00% |
+| **Overall** | **747/800** | **93.38%** |
+
+<details open>
+<summary><strong>Per-task results and development budget</strong></summary>
+
+| Suite | Task | Development starts | Successes | Success rate |
+| --- | --- | ---: | ---: | ---: |
+| Counting | BinFill | 4 | 48/50 | 96.00% |
+| Counting | PickXtimes | 4 | 48/50 | 96.00% |
+| Counting | SwingXtimes | 7 | 50/50 | 100.00% |
+| Counting | StopCube | 4 | 50/50 | 100.00% |
+| Permanence | VideoUnmask | 4 | 50/50 | 100.00% |
+| Permanence | VideoUnmaskSwap | 4 | 50/50 | 100.00% |
+| Permanence | ButtonUnmask | 4 | 50/50 | 100.00% |
+| Permanence | ButtonUnmaskSwap | 8 | 46/50 | 92.00% |
+| Reference | PickHighlight | 4 | 43/50 | 86.00% |
+| Reference | VideoRepick | 4 | 50/50 | 100.00% |
+| Reference | VideoPlaceButton | 6 | 50/50 | 100.00% |
+| Reference | VideoPlaceOrder | 5 | 50/50 | 100.00% |
+| Imitation | MoveCube | 10 | 36/50 | 72.00% |
+| Imitation | InsertPeg | 4 | 47/50 | 94.00% |
+| Imitation | PatternLock | 8 | 50/50 | 100.00% |
+| Imitation | RouteStick | 6 | 29/50 | 58.00% |
+| **Overall** | **16 tasks** | **86** | **747/800** | **93.38%** |
+
+All 33 failures, 11 timeouts, 4 interruptions, and 5 errors count toward the 800 episodes. Development used 50 released demonstrations and 86 simulator starts, with at most 10 starts per task.
+
+</details>
+
+[Development logs, evaluation records, and audit report](https://github.com/DenseAI-OSS/Denseharness-L/releases/tag/v1.0) · [Archive verification](docs/RUN.md#verify-the-records)
 
 ---
 
@@ -73,43 +116,15 @@ RoboMME-Plus stresses long-horizon memory, occluded or swapped object identities
 | Track & setting | RoboMME-Plus · **Agentic** · **Hybrid (R10)** (offline demos + ≤ 10 rollouts/task) |
 | Policy weights | None (zero task-specific fine-tuning) |
 
-### Repository Layout
-
-```text
-Denseharness-L/
-├── policy/
-│   ├── core/                # Shared DenseHarness core runtime & MCP abstractions
-│   ├── platforms/plus/      # RoboMME-Plus adapter, 5-tool bindings, geometry, history, prompt & skills
-│   └── episode.py           # Single-session JSON-lines episode entrypoint
-├── campaign/                # Simulator adapter and episode transport
-├── docs/method.md           # Detailed methodology and empirical findings
-├── evaluate.py              # Local evaluation runner (dry-run by default)
-└── RUN.md                   # Environment dependencies and execution instructions
-```
-
-> **Note:** The upstream template README and earlier development notes are preserved in the [frozen snapshot](provenance/README.md#reproduction-boundary). Follow this root `README.md` and [RUN.md](RUN.md) for Denseharness-L.
-
 ### Quick Start
 
-Preview the evaluation plan locally (read-only; requires no simulator, GPU, or API credentials):
+Preview all 800 cases without a simulator, GPU, or credentials.
 
 ```bash
-python3 -IB evaluate.py
+python3 -IB harness/evaluate.py
 ```
 
-For full host prerequisites, runtime installation, and running episodes against the RoboMME-Plus simulator, see [RUN.md](RUN.md).
-
----
-
-## Results
-
-> **Status:** Full evaluation on RoboMME-Plus (16 tasks × 50 held-out episodes) is currently in progress. No official benchmark score is claimed yet; final numbers will be reported here once evaluation completes.
-
-| Track | Setting | Action Space | Overall Success Rate | Status |
-| --- | --- | --- | :---: | --- |
-| Agentic | Hybrid (R10) | `ee_pose` | _TBD_ | In progress |
-
-<!-- Per-task results table to be filled after full evaluation completes. -->
+The [run guide](docs/RUN.md) covers environment setup and evaluation. Start with the [Plus entry point](policy/platforms/plus/entry.py) to see how the [prompt](policy/platforms/plus/prompt.md), [skills](policy/platforms/plus/skills), and [tools](policy/platforms/plus/tools.py) work together.
 
 ---
 

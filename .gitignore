@@ -1,3 +1,11 @@
+/harness/inputs/
+/harness/tmp/
+/harness/runtime-copy/
+/harness/private/
+/harness/runs/
+/harness/outputs/
+/harness/feedback/
+/harness/evidence/
 /inputs/
 /tmp/
 /runtime-copy/
@@ -6,6 +14,12 @@
 /outputs/
 /feedback/
 /evidence/
+/records/
+/release-assets/
+/Denseharness-L-records-*/
+*.tar.gz
+*.tar.gz.sha256
+*.bundle
 __pycache__/
 *.pyc
 *.sqlite*
@@ -18,11 +32,3 @@ auth.json
 *.h5
 *.packet
 .DS_Store
-
-# Downloaded release assets and local exports
-/records/*
-!/records/README.md
-!/records/SHA256SUMS
-/release-assets/
-*.tar.gz
-*.bundle

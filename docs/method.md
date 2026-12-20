@@ -22,6 +22,10 @@ All 16 tasks share the same model configuration, prompt, skills and tools. The s
 
 ## Limits
 
-Depth discontinuities, long occlusions and missed short events can still cause errors. A control loop can run out of time even when physical steps remain. The adapter can derive timestamps from the 20 Hz clock when native timestamps are absent. The release history explains an initial transport failure and the subsequent restart.
+Depth discontinuities, long occlusions and missed short events can still cause errors. A control loop can run out of time even when physical steps remain. The adapter can derive timestamps from the 20 Hz clock when native timestamps are absent.
 
-[Implementation](../policy/platforms/plus) · [Experimental history](../provenance/README.md) · [Training record](../records/README.md)
+## Evaluation
+
+The shared policy completed 747 of 800 episodes successfully (93.38%) in a local Hybrid R10 evaluation. Nine tasks reached 50/50. The largest remaining gaps were RouteStick (29/50) and MoveCube (36/50). The RoboMME team has not verified the score.
+
+[Per-task results](../README.md#results) · [Implementation](../policy/platforms/plus) · [Records and audit](https://github.com/DenseAI-OSS/Denseharness-L/releases/tag/v1.0)

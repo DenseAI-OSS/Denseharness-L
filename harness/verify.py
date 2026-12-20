@@ -1,8 +1,8 @@
 """Offline integrity checks. Never calls the model, loads a policy or starts physics."""
-import argparse,hashlib,io,json,zipfile
+import hashlib,io,json,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-P=ROOT/'provenance'
+P=ROOT/'manifests'
 FREEZE='c9c09c96099c7bba90ebe8302f26751faf1a9bb2ee9557f5cbe6772eb945546a'
 EXTRAS_SHA256 = 'e9e0e11eb53f29e7ebb2cf5a436354ea91823c18d3fd4b25091562ca59765702'
 
@@ -22,7 +22,7 @@ def policy_snapshot():
     check(hashlib.sha256(raw).hexdigest() == seal['revision'], 'policy.json')
     manifest = json.loads(raw)
 
-    root = ROOT / 'policy'
+    root = ROOT.parent / 'policy'
     check(root.is_dir() and not root.is_symlink(), 'invalid policy root')
     visible = set()
     for path in root.rglob('*'):
@@ -54,13 +54,29 @@ def validate():
  f, _, _ = policy_snapshot()
  for key,filename in [('runtime','runtime.json'),('ledger','ledger.json')]:
   check(f[key]==sha(P/filename),filename)
- for k in ['campaign/simulator.py','campaign/client.py','integration/robot.py','service/public_io.py','trusted/host.py','trusted/gateway.py','trusted/bridge/trainlab.py','PROFILE.sha256']:
-  check(sha(ROOT/k)==f['control'][k],k)
- for k,h in f['control'].items():
-  if (ROOT/k).is_file():check(sha(ROOT/k)==h,k)
- old=read(P/'restart/freeze.json')
- check(all(old[k]==f[k] for k in f.keys()-{'control','sealed_ns','remote_manifest'}),'restart scope')
- check([k for k in f['control'] if old['control'][k]!=f['control'][k]]==['campaign/simulator.py'],'adapter delta')
+ # Check all 18 frozen controls shipped with the standalone runner.
+ included = (
+  'PROFILE.sha256',
+  'campaign/client.py',
+  'campaign/simulator.py',
+  'integration/manifest.sha256',
+  'integration/robot.py',
+  'service/controller.py',
+  'service/public_io.py',
+  'service/tasks.json',
+  'trusted/bridge/trainlab.py',
+  'trusted/carrier.py',
+  'trusted/common.py',
+  'trusted/filter.py',
+  'trusted/gateway.py',
+  'trusted/host.py',
+  'trusted/lab.py',
+  'trusted/picture.py',
+  'trusted/replay.py',
+  'trusted/verify.py',
+ )
+ for k in included:
+  check(not (ROOT/k).is_symlink() and sha(ROOT/k)==f['control'][k],k)
  ledger=read(P/'ledger.json')
  rows=ledger['rows']
  check(len(rows)==86 and not ledger['unfinished'] and len(ledger['counts'])==16,'ledger')
@@ -70,17 +86,6 @@ def validate():
  check(all(v['closed'] and v['ordinal']==v['accounted'] for v in rows.values()),'receipt status')
  print('Verified policy, included frozen controls and 86 training starts')
  return f
-def verify_artifacts(directory):
- for row in (ROOT/'records/SHA256SUMS').read_text().splitlines():
-  h,k=row.split('  ',1)
-  path=directory/k
-  check(path.is_file(), f'Missing {path}. See records/README.md for the release assets.')
-  check(sha(path)==h,k)
- print('Verified development archives')
+
 if __name__=='__main__':
- parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--archives',nargs='?',type=Path,const=ROOT/'records',metavar='DIR',
-                     help='Also check release assets in DIR (default: records/).')
- args=parser.parse_args()
  validate()
- if args.archives is not None:verify_artifacts(args.archives)

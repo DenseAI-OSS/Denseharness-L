@@ -15,7 +15,7 @@ def prepare():
    for k,(_,mode,_) in manifest.items():
     dest=p/'policy'/k;dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_bytes(files[k]);dest.chmod(mode)
-   shutil.copyfile(D/'provenance/freeze.json',p/'freeze.json')
+   shutil.copyfile(D/'manifests/freeze.json',p/'freeze.json')
    p.rename(target)
  from transport import worker
  from common import tree
@@ -32,15 +32,15 @@ def launch(pairs,params,f):
  check(subprocess.run(['git','--no-optional-locks','-C',str(bench),'diff','--quiet','HEAD']).returncode==0,'modified benchmark')
  check(subprocess.check_output(['docker','image','inspect',params.image,'--format','{{.Id}}'],text=True).strip()==f['image'],'image digest')
  auth=Path(os.environ['DHL_AUTH']).absolute()
- check(not auth.is_symlink() and auth.is_file() and not auth.resolve().is_relative_to(D),'use an external auth file')
+ check(not auth.is_symlink() and auth.is_file() and not auth.resolve().is_relative_to(D.parent),'use an external auth file')
  os.environ['DHL_AUTH']=str(auth)
  check((D/'inputs/runtime/venv/bin/python').is_file(),'Python runtime')
- for line in (D/'provenance/cli.sha256').read_text().splitlines():
+ for line in (D/'manifests/cli.sha256').read_text().splitlines():
   h,n=line.split();check(sha(D/n)==h,n)
  gpu=params.gpu
  check(gpu.isdigit(),'GPU must be a single device number')
  out=params.output.resolve()
- check(not out.is_relative_to(D),'external output directory required')
+ check(not out.is_relative_to(D.parent),'external output directory required')
  out.mkdir(mode=0o700,parents=True,exist_ok=True)
  lock=(out/'lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
  results=[]
