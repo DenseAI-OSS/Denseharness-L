@@ -12,7 +12,10 @@
 
 **Denseharness-L** is an open-source robotic control harness designed for **RoboMME-Plus**, targeting the **Agentic** track under the **Hybrid (R10)** adaptation setting (released demonstrations plus at most 10 online simulator rollouts per task during development).
 
-Rather than building heavy task pipelines or training task-specific policies, Denseharness-L keeps the harness thin and general. A single foundation model observes a tabletop scene, revisits past events, computes in calibrated 3D space, and writes short closed-loop control programs on the fly—sharing the exact same prompt, skills, and tools across all 16 tasks.
+The **L** in Denseharness-L stands for both **Long-memory** and **Light**.
+
+- **Long-memory** lets the model revisit the opening video, inspect earlier observations and consult its notes throughout an episode. All memory resets before the next episode.
+- **Light** means one foundation model, five tools and the same prompt and skills across all 16 tasks. The model writes short control programs as it works, without task-specific fine-tuning.
 
 ---
 
@@ -56,6 +59,18 @@ All 33 failures, 11 timeouts, 4 interruptions, and 5 errors count toward the 800
 </details>
 
 [Development logs, evaluation records, and audit report](https://github.com/DenseAI-OSS/Denseharness-L/releases/tag/v1.0) · [Archive verification](docs/RUN.md#verify-the-records)
+
+### Estimated API cost
+
+We used a Codex subscription. The table shows token counts and their estimated cost at [GPT-6.3 Astra Standard API rates](https://developers.openai.com/api/docs/models/gpt-6.3-astra) on 20 December 2026.
+
+| Phase | Uncached input | Cached input | Output | Estimated USD |
+| --- | ---: | ---: | ---: | ---: |
+| Development, including training rollouts | 3,494,612 | 77,568,885 | 466,079 | $77.63 |
+| Evaluation, 793 episodes with usage data | 28,705,480 | 598,095,424 | 3,700,623 | $616.91 |
+| **Total recorded usage** | **32,200,092** | **675,664,309** | **4,166,702** | **$694.53** |
+
+At the same average cost per episode, **800 evaluation episodes would cost about $622**. Seven episodes lacked usage data. All 800 count toward the score. Actual API charges depend on cache hits and context length. See the [rates, assumptions and calculation](docs/RUN.md#api-cost-calculation).
 
 ---
 
@@ -124,7 +139,18 @@ Preview all 800 cases without a simulator, GPU, or credentials.
 python3 -IB harness/evaluate.py
 ```
 
-The [run guide](docs/RUN.md) covers environment setup and evaluation. Start with the [Plus entry point](policy/platforms/plus/entry.py) to see how the [prompt](policy/platforms/plus/prompt.md), [skills](policy/platforms/plus/skills), and [tools](policy/platforms/plus/tools.py) work together.
+### Reproduce the evaluation
+
+[Prepare the reviewer host](docs/RUN.md#prepare-on-a-reviewer-host), then choose one Codex sign-in method.
+
+| Access | How to authenticate |
+| --- | --- |
+| [Codex subscription](docs/RUN.md#codex-subscription) | Run `codex login` with an eligible ChatGPT account. We used this route for the reported run. |
+| [OpenAI API key](docs/RUN.md#openai-api-key) | Pass a dedicated project key to `codex login --with-api-key` via standard input. Confirm access to `gpt-6.3-astra` before dispatch. |
+
+Both routes use the same frozen policy. Set `DHL_AUTH` to the resulting private `auth.json` **file path** outside the checkout, then [run the 800 episodes](docs/RUN.md#run-the-evaluation). The worker does not inherit `OPENAI_API_KEY`. See [official verification](docs/RUN.md#official-verification) for the review process and access requirements.
+
+Start with the [Plus entry point](policy/platforms/plus/entry.py) to see how the [prompt](policy/platforms/plus/prompt.md), [skills](policy/platforms/plus/skills), and [tools](policy/platforms/plus/tools.py) work together.
 
 ---
 
