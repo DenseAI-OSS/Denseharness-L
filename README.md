@@ -1,6 +1,8 @@
 # Denseharness-L
 
-**A lightweight agentic robot harness built to unlock foundation model capabilities on [RoboMME-Plus](https://github.com/RoboMME/robomme_benchmark).**
+**GPT-6.3 Astra · High reasoning effort**
+
+A lightweight agentic robot harness built to unlock foundation model capabilities on [RoboMME-Plus](https://github.com/RoboMME/robomme_benchmark).
 
 `Target Benchmark: RoboMME-Plus` · `Track: Agentic` · `Setting: Hybrid (R10)`
 
@@ -21,7 +23,7 @@ The **L** in Denseharness-L stands for both **Long-memory** and **Light**.
 
 ## Results
 
-**747/800 successful episodes (93.38%)** in our local RoboMME-Plus Hybrid R10 evaluation. One shared policy solved all 50 cases on 9 of the 16 tasks. These results have not been verified by the RoboMME team.
+With **GPT-6.3 Astra** set to **High** reasoning effort, Denseharness-L completed **747/800 episodes successfully (93.38%)** in our local RoboMME-Plus Hybrid R10 evaluation. One shared policy solved all 50 cases on 9 of the 16 tasks. These results have not been verified by the RoboMME team.
 
 | Suite | Successes | Success rate |
 | --- | ---: | ---: |
@@ -125,7 +127,8 @@ RoboMME-Plus stresses long-horizon memory, occluded or swapped object identities
 
 | Component | Setting |
 | --- | --- |
-| Base model | `gpt-6.3-astra` (`reasoning_effort = high`) via Codex CLI `0.177.4` |
+| Base model | **GPT-6.3 Astra** (`gpt-6.3-astra`) via Codex CLI `0.177.4` |
+| Reasoning effort | **High** (`model_reasoning_effort = "high"`) |
 | Task suite | 16 RoboMME-Plus tabletop manipulation tasks |
 | Action space | Native `ee_pose` (20 Hz stepped simulation, 720 s wall-clock budget per episode) |
 | Track & setting | RoboMME-Plus · **Agentic** · **Hybrid (R10)** (offline demos + ≤ 10 rollouts/task) |

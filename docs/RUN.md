@@ -2,7 +2,14 @@
 
 ## Scope and dependencies
 
-The policy uses Codex CLI 0.177.4, model identifier `gpt-6.3-astra`, high reasoning effort and no fine-tuned weights. No immutable provider-side weight identifier was exposed. Access to the same model through the reviewer's billing route must be confirmed separately. The original study used a subscription. No credentials, model binaries or benchmark data are distributed here.
+**GPT-6.3 Astra · High reasoning effort** is fixed for both subscription and API key runs. The [frozen model host](../harness/trusted/host.py) supplies these settings to Codex CLI `0.177.4` for every episode.
+
+```toml
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+```
+
+The policy uses no fine-tuned weights. No immutable provider-side weight identifier was exposed. Access to the same model through the reviewer's billing route must be confirmed separately. The original study used a subscription. No credentials, model binaries or benchmark data are distributed here.
 
 Use a dedicated Ubuntu 24.04 x86-64 host with Python 3.12, bubblewrap, libseccomp2, strace, GNU coreutils, Git and working nested unprivileged namespaces. Docker with NVIDIA GPU support and the GPU, Vulkan and EGL mounts in [evaluate.py](../harness/evaluate.py) is required for the simulator. The simulator checkout and image are provisioned separately by the benchmark operator.
 
