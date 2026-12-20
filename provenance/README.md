@@ -27,4 +27,8 @@ On 20 December 2026 a worker exited before handshake. Dispatch paused and the 11
 
 The policy commit is `be1b7ed4bff10674d1e5e168a7d6811f7caca7c5`. The original commit text is in [policy.commit](policy.commit). The top-level publication revision includes additional material. Git does not retain owner-only modes, so the launcher restores them on a separate execution copy.
 
+The repository shows 50 policy files directly. The [supplement](frozen-extras.zip) stores the other 32 files at their original policy-relative paths, including the generic template README, the early offline handoff, training reports, research scripts and unused platform components. The training labels V1 through V8 refer to development iterations. The two evaluation seals above concern the simulator adapter and restart.
+
+[verify.py](../verify.py) checks the supplement and the combined file inventory against the original [policy manifest](policy.json). Before running a reproduction, [evaluate.py](../evaluate.py) restores all 82 files and their recorded permissions under `runtime-copy/policy/` and verifies that tree. Leave the supplement in place. Unpacking it inside `policy/` would duplicate entries.
+
 The original candidate and included runtime controls are byte-preserved. The files under `source/` document operator logic with site-specific names removed. The public launcher replaces private SSH placement and authentication file locations. The launcher's output is a separate reproduction. Only credentials supplied outside this repository should be used.

@@ -31,6 +31,8 @@ sha256sum --check provenance/cli.sha256
 /usr/bin/python3 -IB evaluate.py
 ```
 
+Keep [frozen-extras.zip](provenance/frozen-extras.zip) in the checkout. The launcher restores the [complete frozen policy](provenance/README.md#reproduction-boundary) in a separate runtime directory. No manual extraction is needed.
+
 Development archives are optional for running the frozen policy. See the [record guide](records/README.md) for archive verification.
 
 Use the recorded runtime if available. Installing equal versions does not guarantee byte-identical builds. The original venv was created at `/venv` and is mounted there in the worker sandbox. No environment activation is required.

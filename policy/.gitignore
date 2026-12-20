@@ -1,8 +1,0 @@
-.codex/
-.runtime/
-.secrets/
-docs/
-runs/
-tests/
-__pycache__/
-*.py[cod]

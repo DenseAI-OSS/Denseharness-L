@@ -24,6 +24,8 @@ done
 
 ## Follow an attempt
 
+The extracted development archive includes `training-versions.csv` and `training-resources.json` for version and resource summaries.
+
 1. Use `training-episodes.json` for a chronological list. Match its `episode_id` to `ledger.json` → `rows`. The task, training seed, ordinal, revision and timestamp identify a counted start.
 2. Open `feedback/<id>/summary.json` and `events.jsonl`. Tool output is in `robot-tools.jsonl`. An empty tool log is valid for a failure before model startup.
 3. Locate the developer event `replay_artifacts` with that ticket. Its robot child identifies the corresponding `episodes/<child>` directory. The session's `events.jsonl` retains the prompt, tool exchanges, bindings and timestamps. Visible model messages and CLI outcomes are in `cli.jsonl`. Command directories include the command invocation and captured output.

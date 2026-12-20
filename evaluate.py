@@ -3,10 +3,10 @@ from pathlib import Path
 import argparse,os,json,sys,subprocess,concurrent.futures,time,collections,fcntl,shutil,contextlib,tempfile
 D=Path(__file__).resolve().parent
 sys.path[:0]=[str(D),str(D/'campaign')]
-from verify import validate,read,sha,check,FREEZE
+from verify import validate,read,sha,check,FREEZE,policy_snapshot
 os.umask(0o077)
 def prepare():
- manifest=read(D/'provenance/policy.json')
+ _, manifest, files = policy_snapshot()
  # Git tracks executable bits but not owner-only modes. Use a separate execution copy.
  target=D/'runtime-copy'
  if not target.exists():
@@ -14,7 +14,7 @@ def prepare():
    p=Path(tmp)/'new';p.mkdir()
    for k,(_,mode,_) in manifest.items():
     dest=p/'policy'/k;dest.parent.mkdir(parents=True,exist_ok=True)
-    shutil.copyfile(D/'policy'/k,dest);dest.chmod(mode)
+    dest.write_bytes(files[k]);dest.chmod(mode)
    shutil.copyfile(D/'provenance/freeze.json',p/'freeze.json')
    p.rename(target)
  from transport import worker
