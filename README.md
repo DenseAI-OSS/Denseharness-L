@@ -168,6 +168,10 @@ Start with the [Plus entry point](policy/platforms/plus/entry.py) to see how the
 
 ---
 
+## Authors
+
+- [Xuanhan Wang](https://github.com/Wanna-13e)
+
 ## Attribution
 
 Built on the shared DenseHarness template for [RoboMME-Plus](https://github.com/RoboMME/robomme_benchmark). The benchmark simulator, datasets, model access, and CLI binaries are distributed separately.
