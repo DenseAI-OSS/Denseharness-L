@@ -6,7 +6,7 @@ A lightweight agentic robot harness built to unlock foundation model capabilitie
 
 `Target Benchmark: RoboMME-Plus` · `Track: Agentic` · `Setting: Hybrid (R10)`
 
-[Method](docs/method.md) · [Re-run development](docs/DEVELOPMENT.md) · [Evaluate the frozen policy](docs/RUN.md) · [Policy Implementation](policy/platforms/plus)
+[Method](#method) · [Re-run development](docs/DEVELOPMENT.md) · [Evaluate the frozen policy](docs/RUN.md) · [Policy Implementation](policy/platforms/plus)
 
 ---
 
@@ -76,13 +76,15 @@ At the same average cost per episode, **800 evaluation episodes would cost about
 
 ---
 
-## Design Philosophy: Light Harness, Strong Base Model
+## Method
 
-Most of the intelligence should live in the foundation model, not in brittle scaffolding. Denseharness-L follows four core principles:
+Suppose two identical covers change places after one hides the target. A precise grasp at the original location will miss. The model first uses a contact sheet to locate the exchange, then checks nearby video frames to track the correct cover. It measures the new target in 3D with calibrated RGB-D observations and uses a short Python loop to adjust the approach as the gripper moves. The episode history stays available through the last action.
+
+The same four principles guide all 16 tasks.
 
 - **Thin scaffolding, full model agency.** One general-purpose model (`gpt-6.3-astra`, high reasoning effort) owns the entire episode end to end: semantic reasoning, event memory, perception code, trajectory planning, execution, and recovery. There are no fine-tuned weights and no task-specific branches.
 - **Minimal, orthogonal tool surface.** Instead of dozens of specialized robot APIs, the model interacts with the environment through just five composable MCP primitives: `observe`, `measure`, `run_python`, `execute_actions`, and `notes`.
-- **Guidance over hardcoding.** Domain knowledge is packaged into three concise, general-purpose skills (`memory`, `perception`, `motion`) that offer workflows and physical priors as hypotheses to verify—never rigid scripts or silent action overrides.
+- **Reusable skills.** Domain knowledge is packaged into three concise, general-purpose skills (`memory`, `perception`, `motion`) that offer workflows and physical priors as hypotheses to verify—never rigid scripts or silent action overrides.
 - **Stateless across episodes.** Working memory exists strictly within the current episode and resets cleanly before the next one.
 
 ---
