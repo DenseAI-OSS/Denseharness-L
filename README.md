@@ -171,3 +171,9 @@ Start with the [Plus entry point](policy/platforms/plus/entry.py) to see how the
 ## Attribution
 
 Built on the shared DenseHarness template for [RoboMME-Plus](https://github.com/RoboMME/robomme_benchmark). The benchmark simulator, datasets, model access, and CLI binaries are distributed separately.
+
+## License
+
+DenseAI-OSS releases the project software, including the DenseHarness starting template, the shared policy and both harnesses, under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, modify and share the software for noncommercial purposes under its terms. When sharing a copy, include the license or its URL and preserve any required notices. The license also covers the organizations listed in its **Noncommercial Organizations** section, regardless of funding source. Contact DenseAI-OSS for commercial uses outside the license.
+
+The same terms apply to copies of this software in the v1.0 records. This grant does not cover the archive as a whole, session transcripts, third-party materials, the benchmark, datasets, external dependencies or hosted models. Their respective terms continue to apply.
