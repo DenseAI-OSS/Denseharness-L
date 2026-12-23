@@ -6,13 +6,13 @@ A lightweight agentic robot harness built to unlock foundation model capabilitie
 
 `Target Benchmark: RoboMME-Plus` · `Track: Agentic` · `Setting: Hybrid (R10)`
 
-[Method](docs/method.md) · [Run Guide](docs/RUN.md) · [Policy Implementation](policy/platforms/plus)
+[Method](docs/method.md) · [Re-run development](docs/DEVELOPMENT.md) · [Evaluate the frozen policy](docs/RUN.md) · [Policy Implementation](policy/platforms/plus)
 
 ---
 
 ## Overview
 
-**Denseharness-L** is an open-source robotic control harness designed for **RoboMME-Plus**, targeting the **Agentic** track under the **Hybrid (R10)** adaptation setting (released demonstrations plus at most 10 online simulator rollouts per task during development).
+**Denseharness-L** is a robotic control harness designed for **RoboMME-Plus**, targeting the **Agentic** track under the **Hybrid (R10)** adaptation setting (released demonstrations plus at most 10 online simulator rollouts per task during development).
 
 The **L** in Denseharness-L stands for both **Long-memory** and **Light**.
 
@@ -141,6 +141,15 @@ Preview all 800 cases without a simulator, GPU, or credentials.
 ```bash
 python3 -IB harness/evaluate.py
 ```
+
+### Re-run development
+
+| Stage | Agent / framework | Backbone model and version |
+| --- | --- | --- |
+| Development | Denseharness-L developer and rollout workers, Codex CLI 0.177.4 | `gpt-6.3-astra` · High |
+| Inference (testing) | Denseharness-L episode worker, Codex CLI 0.177.4 | `gpt-6.3-astra` · High |
+
+Use the [Development Harness](development/launch.py) and [step-by-step guide](docs/DEVELOPMENT.md) to start from the original template, develop on selected tasks or all 16 under Hybrid R10, then seal and test the generated program. Each study has its own simulator counter, evidence and outputs. A new run can produce a different policy.
 
 ### Reproduce the evaluation
 

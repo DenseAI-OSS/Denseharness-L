@@ -1,0 +1,40 @@
+{
+  "revision": "3447fda0874059a278509b141e2fdab856a7a360",
+  "files": [
+    [
+      "doc/robomme_plus/agentic_development.md",
+      "agentic_development.md",
+      "3a277f2fa6e3f1494789f031787ce0f60c3370373042306a543036e37cd94a65"
+    ],
+    [
+      "doc/robomme_plus/plus_training_data_format.md",
+      "plus_training_data_format.md",
+      "4efbe23015efd7e6b175766ca9882f51e9885f1963cdac4c38d146505ac9b368"
+    ],
+    [
+      "scripts/plus_eval/benchmark_io/prompts/current/BENCHMARK.md",
+      "BENCHMARK.md",
+      "ec5a8422c24fc44fcda640f6d8935ecfcbca80893c5b19f122cd87ea70d7360e"
+    ],
+    [
+      "scripts/plus_eval/benchmark_io/prompts/current/DEMOS.md",
+      "DEMOS.md",
+      "14dab5d38168f6f6448cd55a93ddf999bd177a436f475282dedb2c23766a1554"
+    ],
+    [
+      "scripts/plus_eval/benchmark_io/prompts/current/PUBLIC_RULES.md",
+      "PUBLIC_RULES.md",
+      "04c0fbc53bdfbd1d70009e830b5baf095d39073e6bda592a743ed1ae85e94755"
+    ],
+    [
+      "scripts/plus_eval/benchmark_io/prompts/current/RUNTIME.md",
+      "RUNTIME.md",
+      "d29507337b19dbd81cd2601f2eeb6158425ec674db58c1d3495e79dc88e86a09"
+    ],
+    [
+      "scripts/plus_eval/benchmark_io/prompts/current/README.md",
+      "README.md",
+      "38995ecee9b9ee65bd98670d9c8870223ff392cce568919331756d4b7be4522a"
+    ]
+  ]
+}

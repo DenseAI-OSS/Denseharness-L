@@ -1,5 +1,7 @@
 # Reproduce the frozen evaluation
 
+This guide evaluates the submitted final solution. To re-run the coding agent and test its newly generated solution, use [Re-run development](DEVELOPMENT.md). Both paths use the host and login setup below.
+
 ## Scope and dependencies
 
 **GPT-6.3 Astra · High reasoning effort** is fixed for both subscription and API key runs. The [frozen model host](../harness/trusted/host.py) supplies these settings to Codex CLI `0.177.4` for every episode.
@@ -110,9 +112,9 @@ After the run and any reconciliation, revoke the dedicated API key or sign out o
 
 ## Official verification
 
-The [RoboMME-Plus submission template](https://github.com/RoboMME/robomme_benchmark/blob/main/doc/robomme_plus/submission/model_example_plus.md#what-to-submit) requires a passing agentic audit before verification. After opening the PR, email the PR link to [the RoboMME team](mailto:robomme2026@gmail.com) and arrange private delivery of a dedicated API key with quota for **800 episodes per submitted setting**. Keep the key out of the PR, repository, Release and logs. Confirm the evaluator can obtain the pinned CLI binaries, runtime and simulator image.
+The [RoboMME-Plus submission template](https://github.com/RoboMME/robomme_benchmark/blob/main/doc/robomme_plus/submission/model_example_plus.md#what-to-submit) requires a passing agentic audit before verification. After opening the PR, email the PR link to [the RoboMME team](mailto:robomme2026@gmail.com) and arrange private delivery of dedicated API keys for both backbones. Per submitted setting, provision **development on all 16 tasks plus one full 800-episode evaluation**. Keep the key out of the PR, repository, Release and logs. Confirm the evaluator can obtain the pinned CLI binaries, runtime and simulator image.
 
-The team runs the submitted code and uses its own results for the leaderboard. The protocol does not prescribe a key-upload endpoint or a standard environment variable. For this harness, the reviewer follows the [API key login](#openai-api-key) and [execution](#run-the-evaluation) steps on the evaluation host. No hosted inference service is required from the submitter.
+The team evaluates the submitted solution for the leaderboard. It can also [re-run development](DEVELOPMENT.md) on selected or all tasks under the same setting and budget, then test the resulting programs. Confirm quota for those additional tests with the reviewer. The protocol does not prescribe a key-upload endpoint or a standard environment variable. For this harness, the reviewer follows the [API key login](#openai-api-key) and [execution](#run-the-evaluation) steps on the evaluation host. No hosted inference service is required from the submitter.
 
 ## API cost calculation
 
@@ -130,7 +132,7 @@ total         = 694.5345396
 
 Costs are rounded after summing. Development covers logged developer turns and training rollouts. Evaluation uses the 793 episodes with reported usage. Five errors and two timeouts lacked usage counters. The extrapolation assumes the same average usage and caching for all 800. It excludes the earlier aborted dispatch, audit, local compute and subscription fees.
 
-The estimate assumes short-context rates throughout. The counters aggregate multiple requests and cannot identify individual requests above 272,000 input tokens. Those requests have higher rates. Cache writes and lower cache reuse can also raise costs. For example, pricing all recorded evaluation input as uncached at the same short-context rate gives about **$5,162** for the same 793 episodes. The estimate is unsuitable as a hard quota cap.
+The estimate assumes short-context rates throughout. The counters aggregate multiple requests and cannot identify individual requests above 272,000 input tokens. Those requests have higher rates. Cache writes and lower cache reuse can also raise costs. For example, pricing all recorded evaluation input as uncached at the same short-context rate gives about **$5,162** for the same 793 episodes. The development estimate plus one extrapolated full evaluation comes to about **$700**. Allow headroom for variations in development, cache reuse and any further verification. The estimate is unsuitable as a hard quota cap.
 
 ## Limitations
 
@@ -147,6 +149,6 @@ cd Denseharness-L-records-v1.0
 sha256sum --quiet -c SHA256SUMS
 ```
 
-For the archive’s `public-source.sha256` check, use the exact [v1.0 source tree](https://github.com/DenseAI-OSS/Denseharness-L/tree/v1.0). Later documentation revisions on `main` will have different checksums.
+For the archive’s `public-source.sha256` check, use the exact [v1.0 source tree](https://github.com/DenseAI-OSS/Denseharness-L/tree/v1.0). Later documentation and development tools on `main` will have different checksums.
 
 Open the extracted `README.md` for the evidence index. Read the logs as data. Commands quoted in session records were executed in the original isolated environment.
